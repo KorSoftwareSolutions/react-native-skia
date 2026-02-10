@@ -268,6 +268,18 @@ public:
     return jsi::Value(getObject()->isTextureBacked());
   }
 
+  JSI_HOST_FUNCTION(dispose) {
+    auto image = getObject();
+    if (image && _dispatcher) {
+      _dispatcher->run([image]() {
+        // Image will be released when this lambda is destroyed on the correct
+        // thread
+      });
+    }
+    setObject(nullptr);
+    return jsi::Value::undefined();
+  }
+
   EXPORT_JSI_API_TYPENAME(JsiSkImage, Image)
 
   JSI_EXPORT_FUNCTIONS(JSI_EXPORT_FUNC(JsiSkImage, width),
